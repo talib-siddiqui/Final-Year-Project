@@ -1,0 +1,37 @@
+
+D:\Final Year Project\Frontend\src\context\AppContext.jsx
+  16:11  warning  The 'fetchUser' function makes the dependencies of useEffect Hook (at line 46) change on every render. To fix this, wrap the definition of 'fetchUser' in its own useCallback() Hook                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        react-hooks/exhaustive-deps
+  20:11  warning  The 'fetchUserChats' function makes the dependencies of useEffect Hook (at line 42) change on every render. Move it inside the useEffect callback. Alternatively, wrap the definition of 'fetchUserChats' in its own useCallback() Hook                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/exhaustive-deps
+  36:13  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  34 |     useEffect(() => {
+  35 |         if (user) {
+> 36 |             fetchUserChats()
+     |             ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  37 |         }
+  38 |         else {
+  39 |             setChats([])  react-hooks/set-state-in-effect
+  45:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  43 |
+  44 |     useEffect(() => {
+> 45 |         fetchUser()
+     |         ^^^^^^^^^ Avoid calling setState() directly within an effect
+  46 |     }, [fetchUser])
+  47 |
+  48 |     const value = {                                                  react-hooks/set-state-in-effect
+
+✖ 4 problems (2 errors, 2 warnings)
+

@@ -1,0 +1,27 @@
+
+> frontend@0.0.0 lint
+> eslint .
+
+
+D:\Final Year Project\Frontend\src\context\AppContext.jsx
+  40:13  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+  44:13  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  42 |         }
+  43 |         else {
+> 44 |             setChats([])
+     |             ^^^^^^^^ Avoid calling setState() directly within an effect
+  45 |             setSelectedChat(null)
+  46 |         }
+  47 |     }, [user, fetchUserChats])  react-hooks/set-state-in-effect
+  50:9   warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+
+✖ 3 problems (1 error, 2 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+

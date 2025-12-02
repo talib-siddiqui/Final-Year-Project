@@ -1,0 +1,42 @@
+
+> frontend@0.0.0 lint
+> eslint .
+
+
+D:\Final Year Project\Frontend\src\assets\assets.js
+  28:8  error  'ai_image12' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\Final Year Project\Frontend\src\context\AppContext.jsx
+  34:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  32 |     useEffect(() => {
+  33 |         if (user) {
+> 34 |             fetchUserChats();
+     |             ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  35 |         } else {
+  36 |             setChats([]);
+  37 |             setSelectedChat(null);  react-hooks/set-state-in-effect
+  42:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  40 |
+  41 |     useEffect(() => {
+> 42 |         fetchUser();
+     |         ^^^^^^^^^ Avoid calling setState() directly within an effect
+  43 |     }, [fetchUser]);
+  44 |
+  45 |     const value = {                                                                             react-hooks/set-state-in-effect
+
+✖ 3 problems (3 errors, 0 warnings)
+
